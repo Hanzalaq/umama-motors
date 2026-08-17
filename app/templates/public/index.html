@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% from "public/_enquiry_form.html" import enquiry_form %}
+
+{% block content %}
+<section id="home" class="hero-section">
+    <div class="container hero-inner">
+        <p class="hero-eyebrow">Pune &middot; Certified Pre-Owned &amp; New</p>
+        <h1 class="hero-title">Precision. Luxury.<br>Uncompromising Trust.</h1>
+        <p class="hero-text">
+            Umama Motors brings together precision, luxury, and trust. We curate a premium selection of new and
+            pre-owned vehicles in Pune, pairing expert guidance with transparent finance options and attentive
+            after-sales support.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ url_for('main.inventory') }}">Browse Inventory</a>
+            <a class="btn btn-outline" href="#contact">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<section id="featured" class="section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Featured Vehicles</h2>
+            <a class="section-link" href="{{ url_for('main.inventory') }}">View all inventory &rarr;</a>
+        </div>
+        {% if featured %}
+        <div class="vehicle-grid">
+            {% for vehicle in featured %}
+            {% include "public/_vehicle_card.html" %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-note">New arrivals will be showcased here shortly.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section id="latest" class="section section--alt">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Latest Arrivals</h2>
+            <a class="section-link" href="{{ url_for('main.inventory') }}">View all inventory &rarr;</a>
+        </div>
+        {% if latest %}
+        <div class="vehicle-grid">
+            {% for vehicle in latest %}
+            {% include "public/_vehicle_card.html" %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-note">The garage is being stocked with new arrivals.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section id="about" class="section">
+    <div class="container about-grid">
+        <div class="about-copy">
+            <div class="section-heading">
+                <h2>About Umama Motors</h2>
+            </div>
+            <p>
+                At Umama Motors, we redefine premium car ownership through meticulous curation and dedicated service.
+                Founded in Pune with a passion for precision, we offer a carefully selected range of new and certified
+                pre-owned vehicles that meet strict standards for performance, safety, and appearance.
+            </p>
+            <ul class="about-points">
+                <li>Every vehicle inspected and documented</li>
+                <li>Transparent, fixed pricing on request</li>
+                <li>Flexible financing and exchange support</li>
+                <li>Attentive after-sales and service guidance</li>
+            </ul>
+        </div>
+        <div class="about-stats">
+            <div class="stat"><strong>{{ featured|length }}+</strong><span>Curated vehicles</span></div>
+            <div class="stat"><strong>100%</strong><span>Inspected inventory</span></div>
+            <div class="stat"><strong>1</strong><span>Owner-care promise</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="showroom" class="section section--alt">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Showroom Walkthrough</h2>
+        </div>
+        <p class="section-intro">
+            A look inside our showroom — premium vehicles, transparent dealings, and an experience built around you.
+        </p>
+        {% if showroom_video %}
+        <div class="showroom-video">
+            {% if showroom_video.filename.startswith(('http://', 'https://')) %}
+            <iframe title="{{ showroom_video.title }}" loading="lazy" allowfullscreen
+                src="{{ showroom_video.filename }}"></iframe>
+            {% else %}
+            <video controls preload="metadata" poster="{{ image_url(settings.get('logo')) }}">
+                <source src="{{ image_url(showroom_video.filename) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="showroom-video showroom-video--empty">
+            <video controls preload="metadata" poster="{{ image_url(settings.get('logo')) }}">
+                <source src="{{ url_for('static', filename='videos/Google AI _ Car Show.mp4') }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        {% endif %}
+
+        {% if gallery %}
+        <div class="gallery-grid">
+            {% for item in gallery %}
+            <img src="{{ image_url(item.filename) }}" alt="{{ item.title or 'Showroom' }}" loading="lazy">
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if showroom.get('maps_embed_url') %}
+        <div class="map-block">
+            <h3>Our Location on Maps</h3>
+            <iframe title="Map showing the location of Umama Motors" loading="lazy" allowfullscreen
+                src="{{ showroom.get('maps_embed_url') }}"></iframe>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section id="why-us" class="section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Why Choose Us</h2>
+        </div>
+        <div class="testimonial-list">
+            <article class="testimonial">
+                <blockquote>&ldquo;The BMW M3 from Umama Motors felt brand new — flawless handover and great financing
+                    options.&rdquo;</blockquote>
+                <cite>&mdash; Aisha Rao</cite>
+            </article>
+            <article class="testimonial">
+                <blockquote>&ldquo;I was impressed by the transparency and professionalism at Umama Motors. The Audi A3 I
+                    purchased exceeded my expectations.&rdquo;</blockquote>
+                <cite>&mdash; Rohan Mehta</cite>
+            </article>
+            <article class="testimonial">
+                <blockquote>&ldquo;Umama Motors made buying my Porsche 911 a seamless experience. The team&rsquo;s
+                    expertise and attention to detail were exceptional.&rdquo;</blockquote>
+                <cite>&mdash; Priya Sharma</cite>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="section section--alt">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+            <details>
+                <summary>Why should I choose Umama Motors over other dealerships?</summary>
+                <p>Customers appreciate our transparent pricing, carefully curated selection, and hassle-free
+                    experience.</p>
+            </details>
+            <details>
+                <summary>How do customers describe their experience at Umama Motors?</summary>
+                <p>Many buyers highlight the smooth process from test drive to delivery and the clear communication
+                    from our team.</p>
+            </details>
+            <details>
+                <summary>Are the pre-owned cars reliable?</summary>
+                <p>Yes. Every pre-owned vehicle is inspected and documented to give buyers confidence in condition
+                    and performance.</p>
+            </details>
+            <details>
+                <summary>What after-sales support do you provide?</summary>
+                <p>Our team supports service appointments, maintenance guidance, and warranty-related questions
+                    after the sale.</p>
+            </details>
+            <details>
+                <summary>How are financing options explained?</summary>
+                <p>We explain EMI plans, total cost, and loan terms clearly so customers can choose comfortably.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section">
+    <div class="container contact-grid">
+        <div class="contact-info">
+            <div class="section-heading">
+                <h2>Contact Us</h2>
+            </div>
+            <address class="contact-address">
+                {% if settings.get('address') %}<p><strong>Visit us</strong> &mdash; {{ settings.get('address') }}</p>{% endif %}
+                {% if settings.get('phone') %}<p><strong>Call us</strong> &mdash; <a href="tel:{{ settings.get('phone') }}">{{ settings.get('phone') }}</a></p>{% endif %}
+                {% if settings.get('email') %}<p><strong>Email us</strong> &mdash; <a href="mailto:{{ settings.get('email') }}">{{ settings.get('email') }}</a></p>{% endif %}
+                {% if settings.get('whatsapp') %}<p><strong>WhatsApp</strong> &mdash; <a href="https://wa.me/{{ settings.get('whatsapp') }}" target="_blank" rel="noopener noreferrer">Chat with us</a></p>{% endif %}
+                {% if settings.get('business_hours') %}<p><strong>Hours</strong> &mdash; {{ settings.get('business_hours') }}</p>{% endif %}
+            </address>
+            {% if showroom.get('maps_embed_url') %}
+            <div class="map-block">
+                <iframe title="Map showing the location of Umama Motors" loading="lazy" allowfullscreen
+                    src="{{ showroom.get('maps_embed_url') }}"></iframe>
+            </div>
+            {% endif %}
+        </div>
+        <div class="contact-form">
+            <div class="section-heading">
+                <h2>Send an Enquiry</h2>
+            </div>
+            {{ enquiry_form() }}
+        </div>
+    </div>
+</section>
+{% endblock %}

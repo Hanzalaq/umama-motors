@@ -1,0 +1,21 @@
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand-block" href="{{ url_for('main.index') }}" aria-label="Umama Motors home">
+            <img src="{{ image_url(settings.get('logo')) }}" alt="Umama Motors logo" width="96" height="96">
+            <span class="brand-text">
+                <span class="brand-name">{{ settings.get('business_name', 'UMAMA MOTORS') }}</span>
+                <span class="brand-tagline">{{ settings.get('tagline', '') }}</span>
+            </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+            <ul>
+                <li><a href="{{ url_for('main.index') }}#home">Home</a></li>
+                <li><a href="{{ url_for('main.inventory') }}">Inventory</a></li>
+                <li><a href="{{ url_for('main.index') }}#about">About</a></li>
+                <li><a href="{{ url_for('main.index') }}#showroom">Showroom</a></li>
+                <li><a href="{{ url_for('main.index') }}#faq">FAQ</a></li>
+                <li><a href="{{ url_for('main.index') }}#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>

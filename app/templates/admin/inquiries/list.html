@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Inquiries | Umama Motors Admin{% endblock %}
+{% block page_title %}Inquiries{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <form method="get" action="{{ url_for('admin_inquiries.index') }}" class="toolbar-form">
+        <div class="field-group">
+            <select name="status">
+                <option value="">All statuses</option>
+                {% for status in ['Open', 'Converted', 'Closed'] %}
+                <option value="{{ status }}" {% if status == status_filter %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-secondary">Filter</button>
+        <a class="btn btn-ghost" href="{{ url_for('admin_inquiries.index') }}">Reset</a>
+    </form>
+</div>
+
+<section class="panel">
+    {% if inquiries %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Vehicle</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th class="text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inquiry in inquiries %}
+            <tr>
+                <td><strong>{{ inquiry.name }}</strong></td>
+                <td>
+                    <span class="muted">{{ inquiry.phone }}</span><br>
+                    <span class="muted">{{ inquiry.email or '' }}</span>
+                </td>
+                <td>{{ inquiry.vehicle.display_title if inquiry.vehicle else '&mdash;' | safe }}</td>
+                <td class="cell-truncate">{{ inquiry.message }}</td>
+                <td><span class="badge badge--{{ inquiry.status | lower }}">{{ inquiry.status }}</span></td>
+                <td>{{ inquiry.created_at | dt }}</td>
+                <td class="text-right">
+                    <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_inquiries.detail', enquiry_id=inquiry.id) }}">Open</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No inquiries found.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin | {{ settings.get('business_name', 'Umama Motors') }}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <script defer src="{{ url_for('static', filename='js/admin.js') }}"></script>
+    {% block head %}{% endblock %}
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <a class="admin-brand" href="{{ url_for('admin_dashboard.index') }}">
+                <img src="{{ url_for('static', filename='logo.svg') }}" alt="Logo" width="40" height="40">
+                <span>Umama Admin</span>
+            </a>
+            <nav class="admin-nav">
+                <a href="{{ url_for('admin_dashboard.index') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard.index' }}">Dashboard</a>
+                <a href="{{ url_for('admin_vehicles.index') }}" class="{{ 'active' if request.blueprint == 'admin_vehicles' }}">Vehicles</a>
+                <a href="{{ url_for('admin_leads.index') }}" class="{{ 'active' if request.blueprint == 'admin_leads' }}">Leads</a>
+                <a href="{{ url_for('admin_inquiries.index') }}" class="{{ 'active' if request.blueprint == 'admin_inquiries' }}">Inquiries</a>
+                <a href="{{ url_for('admin_media.index') }}" class="{{ 'active' if request.blueprint == 'admin_media' }}">Media</a>
+                <a href="{{ url_for('admin_settings.business') }}" class="{{ 'active' if request.blueprint == 'admin_settings' }}">Settings</a>
+            </nav>
+            <div class="admin-sidebar-bottom">
+                <a href="{{ url_for('main.index') }}" target="_blank" rel="noopener">View Site &nearr;</a>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="admin-topbar-title">{% block page_title %}{% endblock %}</div>
+                <div class="admin-user">
+                    <span>{{ session.get('admin_user_name', 'Admin') }}</span>
+                    <form method="post" action="{{ url_for('admin_auth.logout') }}">
+                        {{ csrf_field() }}
+                        <button type="submit" class="admin-logout">Logout</button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="admin-flash">
+                    {% for category, message in messages %}
+                    <p class="admin-flash--{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Lead: {{ lead.name }} | Umama Motors Admin{% endblock %}
+{% block page_title %}Lead &mdash; {{ lead.name }}{% endblock %}
+
+{% block content %}
+<div class="admin-grid-2">
+    <section class="panel">
+        <h2 class="panel-title">Lead Details</h2>
+        <dl class="spec-list spec-list--vertical">
+            <div><dt>Name</dt><dd>{{ lead.name }}</dd></div>
+            <div><dt>Phone</dt><dd>{{ lead.phone }}</dd></div>
+            <div><dt>Email</dt><dd>{{ lead.email or '&mdash;' | safe }}</dd></div>
+            <div><dt>Source</dt><dd>{{ lead.source }}</dd></div>
+            <div><dt>Status</dt><dd><span class="badge badge--{{ lead.status | lower | replace(' ', '-') }}">{{ lead.status }}</span></dd></div>
+            <div><dt>Vehicle</dt><dd>
+                {% if lead.interested_vehicle %}
+                <a href="{{ url_for('admin_vehicles.edit', vehicle_id=lead.interested_vehicle.id) }}">{{ lead.interested_vehicle.display_title }}</a>
+                {% else %}&mdash;{% endif %}
+            </dd></div>
+            <div><dt>Follow-up Date</dt><dd>{{ lead.follow_up_date | dt if lead.follow_up_date else '&mdash;' | safe }}</dd></div>
+            <div><dt>Created</dt><dd>{{ lead.created_at | dt }} ({{ lead.created_at | timeago }})</dd></div>
+            <div><dt>Requirement</dt><dd>{{ lead.requirement or '&mdash;' | safe }}</dd></div>
+        </dl>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Update Lead</h2>
+        <form method="post" action="{{ url_for('admin_leads.detail', lead_id=lead.id) }}" class="admin-form">
+            {{ csrf_field() }}
+            <div class="field-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    {% for lead_status in lead_statuses %}
+                    <option value="{{ lead_status }}" {% if lead.status == lead_status %}selected{% endif %}>{{ lead_status }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="follow_up_date">Follow-up Date</label>
+                <input type="date" id="follow_up_date" name="follow_up_date"
+                    value="{{ lead.follow_up_date.isoformat() if lead.follow_up_date }}">
+            </div>
+            <div class="field-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" rows="6">{{ lead.notes or '' }}</textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <form method="post" action="{{ url_for('admin_leads.delete', lead_id=lead.id) }}"
+                    onsubmit="return confirm('Delete this lead permanently?');" class="inline-form">
+                    {{ csrf_field() }}
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+                <a class="btn btn-ghost" href="{{ url_for('admin_leads.index') }}">Back to leads</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

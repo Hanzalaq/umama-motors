@@ -1,0 +1,56 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Inquiry: {{ enquiry.name }} | Umama Motors Admin{% endblock %}
+{% block page_title %}Inquiry &mdash; {{ enquiry.name }}{% endblock %}
+
+{% block content %}
+<div class="admin-grid-2">
+    <section class="panel">
+        <h2 class="panel-title">Inquiry Details</h2>
+        <dl class="spec-list spec-list--vertical">
+            <div><dt>Name</dt><dd>{{ enquiry.name }}</dd></div>
+            <div><dt>Phone</dt><dd>{{ enquiry.phone }}</dd></div>
+            <div><dt>Email</dt><dd>{{ enquiry.email or '&mdash;' | safe }}</dd></div>
+            <div><dt>Vehicle</dt><dd>
+                {% if enquiry.vehicle %}
+                <a href="{{ url_for('admin_vehicles.edit', vehicle_id=enquiry.vehicle.id) }}">{{ enquiry.vehicle.display_title }}</a>
+                {% else %}&mdash;{% endif %}
+            </dd></div>
+            <div><dt>Status</dt><dd><span class="badge badge--{{ enquiry.status | lower }}">{{ enquiry.status }}</span></dd></div>
+            <div><dt>Created</dt><dd>{{ enquiry.created_at | dt }}</dd></div>
+            <div><dt>Message</dt><dd class="preserve-ws">{{ enquiry.message }}</dd></div>
+        </dl>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Update Inquiry</h2>
+        <form method="post" action="{{ url_for('admin_inquiries.detail', enquiry_id=enquiry.id) }}" class="admin-form">
+            {{ csrf_field() }}
+            <div class="field-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    {% for status in ['Open', 'Converted', 'Closed'] %}
+                    <option value="{{ status }}" {% if enquiry.status == status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <p class="field-hint">
+                {% if enquiry.lead %}
+                This inquiry was converted into a lead: <a href="{{ url_for('admin_leads.detail', lead_id=enquiry.lead.id) }}">{{ enquiry.lead.name }}</a>.
+                {% else %}
+                No lead linked to this inquiry yet.
+                {% endif %}
+            </p>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <form method="post" action="{{ url_for('admin_inquiries.delete', enquiry_id=enquiry.id) }}"
+                    onsubmit="return confirm('Delete this inquiry permanently?');" class="inline-form">
+                    {{ csrf_field() }}
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+                <a class="btn btn-ghost" href="{{ url_for('admin_inquiries.index') }}">Back to inquiries</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

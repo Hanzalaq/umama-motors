@@ -1,0 +1,25 @@
+{% macro enquiry_form(vehicle=None) %}
+<form class="enquiry-form" action="{{ url_for('main.enquiry') }}" method="post" novalidate>
+    {{ csrf_field() }}
+    {% if vehicle %}
+    <input type="hidden" name="vehicle_id" value="{{ vehicle.id }}">
+    {% endif %}
+    <div class="field-group">
+        <label for="enquiry-name">Full Name</label>
+        <input type="text" id="enquiry-name" name="name" placeholder="Enter your name" required>
+    </div>
+    <div class="field-group">
+        <label for="enquiry-phone">Phone Number</label>
+        <input type="tel" id="enquiry-phone" name="phone" placeholder="Enter phone number" required>
+    </div>
+    <div class="field-group">
+        <label for="enquiry-email">Email <span class="optional">(optional)</span></label>
+        <input type="email" id="enquiry-email" name="email" placeholder="Enter email">
+    </div>
+    <div class="field-group">
+        <label for="enquiry-message">Message</label>
+        <textarea id="enquiry-message" name="message" rows="5" placeholder="Write your message" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Send Enquiry</button>
+</form>
+{% endmacro %}

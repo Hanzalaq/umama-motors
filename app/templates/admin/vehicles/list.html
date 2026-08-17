@@ -1,0 +1,76 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Vehicles | Umama Motors Admin{% endblock %}
+{% block page_title %}Vehicles{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <form method="get" action="{{ url_for('admin_vehicles.index') }}" class="toolbar-form">
+        <div class="field-group">
+            <input type="search" name="q" value="{{ q }}" placeholder="Search brand, model or stock ID">
+        </div>
+        <div class="field-group">
+            <select name="status">
+                <option value="">All statuses</option>
+                {% for status in vehicle_statuses %}
+                <option value="{{ status }}" {% if status == status_filter %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-secondary">Search</button>
+        <a class="btn btn-ghost" href="{{ url_for('admin_vehicles.index') }}">Reset</a>
+    </form>
+    <a class="btn btn-primary" href="{{ url_for('admin_vehicles.new') }}">+ Add Vehicle</a>
+</div>
+
+<section class="panel">
+    {% if vehicles %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Vehicle</th>
+                <th>Stock ID</th>
+                <th>Year</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Featured</th>
+                <th class="text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for vehicle in vehicles %}
+            <tr>
+                <td>
+                    <div class="cell-vehicle">
+                        <img src="{{ image_url(vehicle.primary_image) }}" alt="" width="64" height="48">
+                        <div>
+                            <a href="{{ url_for('admin_vehicles.edit', vehicle_id=vehicle.id) }}">{{ vehicle.display_title }}</a>
+                            <span class="muted">{{ vehicle.km_label }} &middot; {{ vehicle.fuel_type }}</span>
+                        </div>
+                    </div>
+                </td>
+                <td>{{ vehicle.stock_id }}</td>
+                <td>{{ vehicle.year }}</td>
+                <td>{{ vehicle.price_label }}</td>
+                <td><span class="badge badge--{{ vehicle.status }}">{{ vehicle.status }}</span></td>
+                <td>{{ 'Yes' if vehicle.featured else 'No' }}</td>
+                <td class="text-right">
+                    <div class="row-actions">
+                        <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_vehicles.edit', vehicle_id=vehicle.id) }}">Edit</a>
+                        <a class="btn btn-sm btn-ghost" href="{{ url_for('main.vehicle_detail', vehicle_id=vehicle.id) }}" target="_blank" rel="noopener">View</a>
+                        <form method="post" action="{{ url_for('admin_vehicles.delete', vehicle_id=vehicle.id) }}"
+                            onsubmit="return confirm('Delete this vehicle permanently?');">
+                            {{ csrf_field() }}
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No vehicles found.</p>
+    {% endif %}
+</section>
+{% endblock %}

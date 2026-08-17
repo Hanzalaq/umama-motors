@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Vehicle Inventory | {{ settings.get('business_name', 'Umama Motors') }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="hero-eyebrow">Browse the collection</p>
+        <h1 class="page-title">Vehicle Inventory</h1>
+        <p class="page-subtitle">Filter by brand, price, year, fuel and more to find your next car.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <form class="filter-panel" method="get" action="{{ url_for('main.inventory') }}" id="filter-form">
+            <div class="filter-grid">
+                <div class="field-group">
+                    <label for="f-brand">Brand</label>
+                    <select id="f-brand" name="brand">
+                        <option value="">Any brand</option>
+                        {% for brand in brands %}
+                        <option value="{{ brand }}" {% if selected.get('brand') == brand %}selected{% endif %}>{{ brand }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="f-model">Model</label>
+                    <select id="f-model" name="model">
+                        <option value="">Any model</option>
+                        {% for model in models %}
+                        <option value="{{ model }}" {% if selected.get('model') == model %}selected{% endif %}>{{ model }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="f-body">Body Type</label>
+                    <select id="f-body" name="body_type">
+                        <option value="">Any body type</option>
+                        {% for body in body_types %}
+                        <option value="{{ body }}" {% if selected.get('body_type') == body %}selected{% endif %}>{{ body }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="f-fuel">Fuel</label>
+                    <select id="f-fuel" name="fuel_type">
+                        <option value="">Any fuel</option>
+                        {% for fuel in fuel_types %}
+                        <option value="{{ fuel }}" {% if selected.get('fuel_type') == fuel %}selected{% endif %}>{{ fuel }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="f-trans">Transmission</label>
+                    <select id="f-trans" name="transmission">
+                        <option value="">Any gearbox</option>
+                        {% for trans in transmission_types %}
+                        <option value="{{ trans }}" {% if selected.get('transmission') == trans %}selected{% endif %}>{{ trans }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="f-status">Availability</label>
+                    <select id="f-status" name="status">
+                        <option value="">All statuses</option>
+                        <option value="available" {% if selected.get('status') == 'available' %}selected{% endif %}>Available</option>
+                        <option value="reserved" {% if selected.get('status') == 'reserved' %}selected{% endif %}>Reserved</option>
+                        <option value="sold" {% if selected.get('status') == 'sold' %}selected{% endif %}>Sold</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="f-min-price">Min Price (&#8377;)</label>
+                    <input type="number" id="f-min-price" name="min_price" min="0" step="10000"
+                        value="{{ selected.get('min_price', '') }}" placeholder="e.g. 1000000">
+                </div>
+                <div class="field-group">
+                    <label for="f-max-price">Max Price (&#8377;)</label>
+                    <input type="number" id="f-max-price" name="max_price" min="0" step="10000"
+                        value="{{ selected.get('max_price', '') }}" placeholder="e.g. 6000000">
+                </div>
+                <div class="field-group">
+                    <label for="f-min-year">Year From</label>
+                    <input type="number" id="f-min-year" name="min_year" min="1950" max="{{ today.year }}"
+                        value="{{ selected.get('min_year', '') }}" placeholder="e.g. 2018">
+                </div>
+                <div class="field-group">
+                    <label for="f-max-year">Year To</label>
+                    <input type="number" id="f-max-year" name="max_year" min="1950" max="{{ today.year }}"
+                        value="{{ selected.get('max_year', '') }}" placeholder="e.g. {{ today.year }}">
+                </div>
+                <div class="field-group">
+                    <label for="f-min-km">KM From</label>
+                    <input type="number" id="f-min-km" name="min_km" min="0" step="1000"
+                        value="{{ selected.get('min_km', '') }}" placeholder="e.g. 0">
+                </div>
+                <div class="field-group">
+                    <label for="f-max-km">KM To</label>
+                    <input type="number" id="f-max-km" name="max_km" min="0" step="1000"
+                        value="{{ selected.get('max_km', '') }}" placeholder="e.g. 100000">
+                </div>
+                <div class="field-group">
+                    <label for="f-owners">Owners</label>
+                    <select id="f-owners" name="owners">
+                        <option value="">Any</option>
+                        {% for n in range(1, 6) %}
+                        <option value="{{ n }}" {% if selected.get('owners') == n|string %}selected{% endif %}>{{ n }}{% if n == 1 %}st{% elif n == 2 %}nd{% elif n == 3 %}rd{% else %}th{% endif %} owner</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="f-seats">Seats</label>
+                    <select id="f-seats" name="seats">
+                        <option value="">Any</option>
+                        {% for n in range(2, 8) %}
+                        <option value="{{ n }}" {% if selected.get('seats') == n|string %}selected{% endif %}>{{ n }} seats</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="filter-features">
+                <p class="filter-features-title">Features</p>
+                <div class="filter-features-list">
+                    {% for feature in feature_options %}
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="feature" value="{{ feature }}"
+                            {% if feature in selected.getlist('feature') %}checked{% endif %}>
+                        {{ feature }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+                <a class="btn btn-ghost" href="{{ url_for('main.inventory') }}">Clear All</a>
+            </div>
+        </form>
+
+        <p class="result-count">{{ vehicles|length }} vehicle{{ 's' if vehicles|length != 1 else '' }} found</p>
+
+        {% if vehicles %}
+        <div class="vehicle-grid">
+            {% for vehicle in vehicles %}
+            {% include "public/_vehicle_card.html" %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No vehicles match your current filters.</p>
+            <a class="btn btn-outline" href="{{ url_for('main.inventory') }}">Reset filters</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

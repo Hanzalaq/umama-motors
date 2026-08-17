@@ -1,0 +1,30 @@
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <p class="footer-brand">{{ settings.get('business_name', 'UMAMA MOTORS') }}</p>
+            <p class="footer-about">{{ settings.get('tagline', '') }}</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <ul class="footer-links">
+                <li><a href="{{ url_for('main.index') }}#home">Home</a></li>
+                <li><a href="{{ url_for('main.inventory') }}">Inventory</a></li>
+                <li><a href="{{ url_for('main.index') }}#about">About</a></li>
+                <li><a href="{{ url_for('main.index') }}#showroom">Showroom</a></li>
+                <li><a href="{{ url_for('main.index') }}#faq">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <ul class="footer-links footer-contact">
+                {% if settings.get('address') %}<li>{{ settings.get('address') }}</li>{% endif %}
+                {% if settings.get('phone') %}<li><a href="tel:{{ settings.get('phone') }}">{{ settings.get('phone') }}</a></li>{% endif %}
+                {% if settings.get('email') %}<li><a href="mailto:{{ settings.get('email') }}">{{ settings.get('email') }}</a></li>{% endif %}
+            </ul>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>&copy; {{ today.year }} {{ settings.get('business_name', 'Umama Motors') }}. All rights reserved.</p>
+        <p>Registered dealership in Maharashtra.</p>
+    </div>
+</footer>

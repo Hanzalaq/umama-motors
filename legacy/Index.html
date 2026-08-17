@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umama Motors | Premium Cars in Pune</title>
+    <meta name="description" content="Discover luxury and pre-owned vehicles at Umama Motors in Pune.">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="brand-block">
+            <img src="logo.svg" alt="Umama Motors logo" width="120" height="120">
+            <div>
+                <h1>UMAMA MOTORS</h1>
+                <p>Your trusted partner in automotive solutions.</p>
+            </div>
+        </div>
+        <nav aria-label="Primary navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#inventory">Inventory</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section id="home" class="card hero-section">
+            <h2>Home</h2>
+            <p>
+                Umama Motors brings together precision, luxury, and trust. We curate a premium selection of new and
+                pre-owned vehicles in Pune, pairing expert guidance with transparent finance options and attentive
+                after-sales support.
+            </p>
+        </section>
+
+        <section id="filters" class="card">
+            <h2>Filter Cars</h2>
+            <form id="filter-form" class="stacked-form">
+                <div class="field-group">
+                    <label for="brand">Brand</label>
+                    <select id="brand" name="brand">
+                        <option value="Any">Any</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Porsche">Porsche</option>
+                        <option value="Morris">Morris</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Audi">Audi</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="fuel">Fuel Type</label>
+                    <select id="fuel" name="fuel">
+                        <option value="Any">Any</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Electric">Electric</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="owner">Owner</label>
+                    <select id="owner" name="owner">
+                        <option value="Any">Any</option>
+                        <option value="1st Owner">1st Owner</option>
+                        <option value="2nd Owner">2nd Owner</option>
+                        <option value="3rd Owner">3rd Owner</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="filter-button">Apply Filters</button>
+            </form>
+        </section>
+
+        <section id="inquiry" class="card">
+            <h2>Vehicle Inquiry</h2>
+            <form id="inquiry-form" class="stacked-form" novalidate>
+                <div class="field-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter email" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="car">Interested Car</label>
+                    <select id="car" name="car">
+                        <option>BMW X5</option>
+                        <option>Porsche 911</option>
+                        <option>Morris Mini-Minor</option>
+                        <option>Toyota GR Supra (2020)</option>
+                        <option>Audi A3 Sedan</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Write your message"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                <p class="form-status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="inventory" class="card inventory-section">
+            <h2>Inventory</h2>
+
+            <article class="vehicle-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/BMW_M3_Competition_%28G80%29_IMG_4041.jpg/330px-BMW_M3_Competition_%28G80%29_IMG_4041.jpg"
+                    alt="BMW M3 Competition">
+                <div class="vehicle-info">
+                    <h3>BMW M3 Competition (G80)</h3>
+                    <ul>
+                        <li>Engine: 3.0L Twin Turbo</li>
+                        <li>Price: $70,000</li>
+                        <li>Year: 2023</li>
+                        <li>Transmission: Automatic</li>
+                        <li>Drivetrain: RWD</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="vehicle-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Audi_A3_8Y_Sedan_IMG_5936.jpg/330px-Audi_A3_8Y_Sedan_IMG_5936.jpg"
+                    alt="Audi A3 Sedan">
+                <div class="vehicle-info">
+                    <h3>Audi A3 Sedan</h3>
+                    <ul>
+                        <li>Engine: 2.0L Turbocharged Inline-4</li>
+                        <li>Price: $35,000</li>
+                        <li>Year: 2023</li>
+                        <li>Transmission: 7-speed dual-clutch automatic</li>
+                        <li>Drivetrain: Front-wheel drive</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="vehicle-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Morris_Mini-Minor_1959_%28621_AOK%29.jpg/330px-Morris_Mini-Minor_1959_%28621_AOK%29.jpg"
+                    alt="Morris Mini-Minor">
+                <div class="vehicle-info">
+                    <h3>Morris Mini-Minor (1959)</h3>
+                    <ul>
+                        <li>Engine: 848 cc Inline-4</li>
+                        <li>Price: $15,000</li>
+                        <li>Year: 1959</li>
+                        <li>Transmission: 4-speed manual</li>
+                        <li>Drivetrain: Front-wheel drive</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="vehicle-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Porsche_911_No_1000000%2C_70_Years_Porsche_Sports_Car%2C_Berlin_%281X7A3888%29.jpg/330px-Porsche_911_No_1000000%2C_70_Years_Porsche_Sports_Car%2C_Berlin_%281X7A3888%29.jpg"
+                    alt="Porsche 911">
+                <div class="vehicle-info">
+                    <h3>Porsche 911 (2023)</h3>
+                    <ul>
+                        <li>Engine: 3.0L Twin-Turbocharged Flat-6</li>
+                        <li>Price: $120,000</li>
+                        <li>Year: 2023</li>
+                        <li>Transmission: 8-speed dual-clutch automatic</li>
+                        <li>Drivetrain: Rear-wheel drive</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="vehicle-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/2020_Toyota_GR_Supra_%28United_States%29.png/330px-2020_Toyota_GR_Supra_%28United_States%29.png"
+                    alt="Toyota GR Supra">
+                <div class="vehicle-info">
+                    <h3>Toyota GR Supra (2020)</h3>
+                    <ul>
+                        <li>Engine: 3.0L Turbocharged Inline-6</li>
+                        <li>Price: $50,000</li>
+                        <li>Year: 2020</li>
+                        <li>Transmission: 8-speed automatic</li>
+                        <li>Drivetrain: Rear-wheel drive</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="about" class="card">
+            <h2>About</h2>
+            <p>
+                At Umama Motors, we redefine premium car ownership through meticulous curation and dedicated service.
+                Founded in Pune with a passion for precision, we offer a carefully selected range of new and certified
+                pre-owned vehicles that meet strict standards for performance, safety, and appearance.
+            </p>
+        </section>
+
+        <section id="contact" class="card">
+            <h2>Contact</h2>
+            <address>
+                <p><a href="tel:+919270601306">Call Us</a></p>
+                <p><a href="mailto:hanzalaqureshi2510@gmail.com">Email Us</a></p>
+                <p><a href="https://wa.me/919270601306" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+                <p><a href="https://maps.app.goo.gl/YdWnCuTQcyrX8isy7" target="_blank" rel="noopener noreferrer">Find
+                        Us</a></p>
+            </address>
+        </section>
+
+        <section id="why-us" class="card">
+            <h2>Why Choose Us</h2>
+            <div class="testimonial-list">
+                <article class="testimonial">
+                    <blockquote>“The BMW M3 from Umama Motors felt brand new — flawless handover and great financing
+                        options.”</blockquote>
+                    <cite>— Aisha Rao</cite>
+                </article>
+                <article class="testimonial">
+                    <blockquote>“I was impressed by the transparency and professionalism at Umama Motors. The Audi A3 I
+                        purchased exceeded my expectations.”</blockquote>
+                    <cite>— Rohan Mehta</cite>
+                </article>
+                <article class="testimonial">
+                    <blockquote>“Umama Motors made buying my Porsche 911 a seamless experience. The team’s expertise and
+                        attention to detail were exceptional.”</blockquote>
+                    <cite>— Priya Sharma</cite>
+                </article>
+            </div>
+
+            <div class="media-block">
+                <h3>Showroom Walkthrough</h3>
+                <p>A walkthrough of our showroom, highlighting our premium vehicles and customer experience.</p>
+                <video controls preload="metadata" poster="logo.svg">
+                    <source src="videos/Google AI _ Car Show.mp4" video/mp4>
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div class="map-block">
+                <h3>Our Location on Maps</h3>
+                <iframe title="Map showing the location of Umama Motors" loading="lazy" allowfullscreen
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.720729387419!2d73.878212!3d18.508746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c0481deb0a0d%3A0x5293989772ee325f!2sQuraish%20Nagar!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"></iframe>
+            </div>
+        </section>
+
+        <section id="faq" class="card">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details>
+                    <summary>Why should I choose Umama Motors over other dealerships?</summary>
+                    <p>Customers appreciate our transparent pricing, carefully curated selection, and hassle-free
+                        experience.</p>
+                </details>
+                <details>
+                    <summary>How do customers describe their experience at Umama Motors?</summary>
+                    <p>Many buyers highlight the smooth process from test drive to delivery and the clear communication
+                        from our team.</p>
+                </details>
+                <details>
+                    <summary>Are the pre-owned cars reliable?</summary>
+                    <p>Yes. Every pre-owned vehicle is inspected and documented to give buyers confidence in condition
+                        and performance.</p>
+                </details>
+                <details>
+                    <summary>What after-sales support do you provide?</summary>
+                    <p>Our team supports service appointments, maintenance guidance, and warranty-related questions
+                        after the sale.</p>
+                </details>
+                <details>
+                    <summary>How are financing options explained?</summary>
+                    <p>We explain EMI plans, total cost, and loan terms clearly so customers can choose comfortably.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Umama Motors. All rights reserved.</p>
+        <p>Registered dealership in Maharashtra.</p>
+        <nav aria-label="Footer navigation">
+            <a href="#home">Home</a> |
+            <a href="#about">About</a> |
+            <a href="#inventory">Inventory</a> |
+            <a href="#contact">Contact</a> |
+            <a href="#why-us">Why Us</a> |
+            <a href="#faq">FAQ</a>
+        </nav>
+    </footer>
+</body>
+
+</html>

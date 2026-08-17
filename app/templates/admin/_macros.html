@@ -1,0 +1,11 @@
+{% macro value(field) %}
+{{ (vehicle[field] if vehicle and field in vehicle and vehicle[field] is not none else '') }}
+{% endmacro %}
+
+{% macro selected_if(field, option) %}
+{% if vehicle and vehicle[field] == option %}selected{% endif %}
+{% endmacro %}
+
+{% macro checked_if(field) %}
+{% if vehicle and vehicle[field] %}checked{% endif %}
+{% endmacro %}

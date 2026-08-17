@@ -1,0 +1,83 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Business Settings | Umama Motors Admin{% endblock %}
+{% block page_title %}Business Settings{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('admin_settings.business') }}" class="admin-form">
+    {{ csrf_field() }}
+    <section class="panel">
+        <h2 class="panel-title">Identity</h2>
+        <div class="form-grid">
+            <div class="field-group">
+                <label for="business_name">Business Name</label>
+                <input type="text" id="business_name" name="business_name" value="{{ values.get('business_name', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="tagline">Tagline</label>
+                <input type="text" id="tagline" name="tagline" value="{{ values.get('tagline', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="logo">Logo (static path)</label>
+                <input type="text" id="logo" name="logo" value="{{ values.get('logo', '') }}" placeholder="e.g. logo.svg">
+            </div>
+        </div>
+        <div class="field-group">
+            <label for="about_text">About Text</label>
+            <textarea id="about_text" name="about_text" rows="6">{{ values.get('about_text', '') }}</textarea>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Contact</h2>
+        <div class="form-grid">
+            <div class="field-group">
+                <label for="phone">Phone</label>
+                <input type="text" id="phone" name="phone" value="{{ values.get('phone', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="whatsapp">WhatsApp (digits only)</label>
+                <input type="text" id="whatsapp" name="whatsapp" value="{{ values.get('whatsapp', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ values.get('email', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address" value="{{ values.get('address', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="business_hours">Business Hours</label>
+                <input type="text" id="business_hours" name="business_hours" value="{{ values.get('business_hours', '') }}">
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Social Links</h2>
+        <div class="form-grid">
+            <div class="field-group">
+                <label for="facebook">Facebook</label>
+                <input type="url" id="facebook" name="facebook" value="{{ values.get('facebook', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="instagram">Instagram</label>
+                <input type="url" id="instagram" name="instagram" value="{{ values.get('instagram', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="linkedin">LinkedIn</label>
+                <input type="url" id="linkedin" name="linkedin" value="{{ values.get('linkedin', '') }}">
+            </div>
+            <div class="field-group">
+                <label for="twitter">Twitter / X</label>
+                <input type="url" id="twitter" name="twitter" value="{{ values.get('twitter', '') }}">
+            </div>
+        </div>
+    </section>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Business Settings</button>
+    </div>
+</form>
+{% endblock %}

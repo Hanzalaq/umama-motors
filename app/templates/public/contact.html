@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "public/_enquiry_form.html" import enquiry_form %}
+
+{% block title %}Contact Us | {{ settings.get('business_name', 'Umama Motors') }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="hero-eyebrow">Get in touch</p>
+        <h1 class="page-title">Contact Us</h1>
+        <p class="page-subtitle">Visit the showroom, call, or send an enquiry — we reply to every message.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container contact-grid">
+        <div class="contact-info">
+            <address class="contact-address">
+                {% if settings.get('address') %}<p><strong>Visit us</strong> &mdash; {{ settings.get('address') }}</p>{% endif %}
+                {% if settings.get('phone') %}<p><strong>Call us</strong> &mdash; <a href="tel:{{ settings.get('phone') }}">{{ settings.get('phone') }}</a></p>{% endif %}
+                {% if settings.get('email') %}<p><strong>Email us</strong> &mdash; <a href="mailto:{{ settings.get('email') }}">{{ settings.get('email') }}</a></p>{% endif %}
+                {% if settings.get('whatsapp') %}<p><strong>WhatsApp</strong> &mdash; <a href="https://wa.me/{{ settings.get('whatsapp') }}" target="_blank" rel="noopener noreferrer">Chat with us</a></p>{% endif %}
+                {% if settings.get('business_hours') %}<p><strong>Hours</strong> &mdash; {{ settings.get('business_hours') }}</p>{% endif %}
+            </address>
+            {% if showroom.get('maps_embed_url') %}
+            <div class="map-block">
+                <iframe title="Map showing the location of Umama Motors" loading="lazy" allowfullscreen
+                    src="{{ showroom.get('maps_embed_url') }}"></iframe>
+            </div>
+            {% endif %}
+        </div>
+        <div class="contact-form">
+            <h2 class="contact-form-title">Send an Enquiry</h2>
+            {{ enquiry_form() }}
+        </div>
+    </div>
+</section>
+{% endblock %}

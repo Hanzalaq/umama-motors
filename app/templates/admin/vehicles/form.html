@@ -1,0 +1,237 @@
+{% extends "admin/base.html" %}
+{% from "admin/_macros.html" import value, selected_if, checked_if %}
+
+{% block title %}{{ 'Edit' if vehicle else 'Add' }} Vehicle | Umama Motors Admin{% endblock %}
+{% block page_title %}{{ 'Edit Vehicle' if vehicle else 'Add New Vehicle' }}{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="admin-form">
+    {{ csrf_field() }}
+
+    <section class="panel">
+        <h2 class="panel-title">Identity &amp; Status</h2>
+        <div class="form-grid">
+            <div class="field-group">
+                <label for="stock_id">Stock ID</label>
+                <input type="text" id="stock_id" name="stock_id" value="{{ value('stock_id') }}" placeholder="e.g. UM-009">
+            </div>
+            <div class="field-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    {% for status in vehicle_statuses %}
+                    <option value="{{ status }}" {{ selected_if('status', status) }}>{{ status }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="brand">Brand</label>
+                <input type="text" id="brand" name="brand" value="{{ value('brand') }}" placeholder="e.g. BMW" required>
+            </div>
+            <div class="field-group">
+                <label for="model">Model</label>
+                <input type="text" id="model" name="model" value="{{ value('model') }}" placeholder="e.g. 5 Series" required>
+            </div>
+            <div class="field-group">
+                <label for="variant">Variant / Trim</label>
+                <input type="text" id="variant" name="variant" value="{{ value('variant') }}" placeholder="e.g. 520d Luxury">
+            </div>
+            <div class="field-group">
+                <label for="body_type">Body Type</label>
+                <select id="body_type" name="body_type">
+                    {% for body in body_types %}
+                    <option value="{{ body }}" {{ selected_if('body_type', body) }}>{{ body }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="year">Year</label>
+                <input type="number" id="year" name="year" min="1950" max="{{ today.year }}" value="{{ value('year') }}">
+            </div>
+            <div class="field-group">
+                <label for="registration_year">Registration Year</label>
+                <input type="number" id="registration_year" name="registration_year" min="1950" max="{{ today.year }}" value="{{ value('registration_year') }}">
+            </div>
+            <div class="field-group">
+                <label for="registration_location">Registration Location</label>
+                <input type="text" id="registration_location" name="registration_location" value="{{ value('registration_location') }}" placeholder="e.g. Pune">
+            </div>
+            <div class="field-group">
+                <label for="condition">Condition</label>
+                <select id="condition" name="condition">
+                    {% for condition in conditions %}
+                    <option value="{{ condition }}" {{ selected_if('condition', condition) }}>{{ condition }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group field-group--inline">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="featured" {{ checked_if('featured') }}> Featured on homepage
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Pricing</h2>
+        <div class="form-grid">
+            <div class="field-group">
+                <label for="selling_price">Selling Price (&#8377;)</label>
+                <input type="number" id="selling_price" name="selling_price" min="0" step="1000" value="{{ value('selling_price') }}">
+            </div>
+            <div class="field-group">
+                <label for="list_price">List / Showroom Price (&#8377;)</label>
+                <input type="number" id="list_price" name="list_price" min="0" step="1000" value="{{ value('list_price') }}">
+            </div>
+            <div class="field-group field-group--inline">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="price_fixed" {{ checked_if('price_fixed') }}> Price is fixed (not negotiable)
+                </label>
+            </div>
+            <div class="field-group">
+                <label for="financing_note">Financing Note</label>
+                <input type="text" id="financing_note" name="financing_note" value="{{ value('financing_note') }}" placeholder="e.g. EMI from ₹45,000/month">
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Vehicle Details</h2>
+        <div class="form-grid">
+            <div class="field-group">
+                <label for="km_driven">KM Driven</label>
+                <input type="number" id="km_driven" name="km_driven" min="0" value="{{ value('km_driven') }}">
+            </div>
+            <div class="field-group">
+                <label for="owners">Number of Owners</label>
+                <input type="number" id="owners" name="owners" min="0" max="10" value="{{ value('owners') }}">
+            </div>
+            <div class="field-group">
+                <label for="fuel_type">Fuel Type</label>
+                <select id="fuel_type" name="fuel_type">
+                    {% for fuel in fuel_types %}
+                    <option value="{{ fuel }}" {{ selected_if('fuel_type', fuel) }}>{{ fuel }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="engine_type">Engine Type</label>
+                <select id="engine_type" name="engine_type">
+                    {% for engine in engine_types %}
+                    <option value="{{ engine }}" {{ selected_if('engine_type', engine) }}>{{ engine }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="displacement">Displacement (cc)</label>
+                <input type="number" id="displacement" name="displacement" min="0" value="{{ value('displacement') }}">
+            </div>
+            <div class="field-group">
+                <label for="power">Power</label>
+                <input type="text" id="power" name="power" value="{{ value('power') }}" placeholder="e.g. 190 bhp">
+            </div>
+            <div class="field-group">
+                <label for="torque">Torque</label>
+                <input type="text" id="torque" name="torque" value="{{ value('torque') }}" placeholder="e.g. 320 Nm">
+            </div>
+            <div class="field-group">
+                <label for="transmission">Transmission</label>
+                <select id="transmission" name="transmission">
+                    {% for trans in transmission_types %}
+                    <option value="{{ trans }}" {{ selected_if('transmission', trans) }}>{{ trans }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="drive_type">Drive Type</label>
+                <select id="drive_type" name="drive_type">
+                    {% for drive in drive_types %}
+                    <option value="{{ drive }}" {{ selected_if('drive_type', drive) }}>{{ drive }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="exterior_color">Exterior Colour</label>
+                <input type="text" id="exterior_color" name="exterior_color" value="{{ value('exterior_color') }}">
+            </div>
+            <div class="field-group">
+                <label for="interior_color">Interior Colour</label>
+                <input type="text" id="interior_color" name="interior_color" value="{{ value('interior_color') }}">
+            </div>
+            <div class="field-group">
+                <label for="seating_capacity">Seating Capacity</label>
+                <input type="number" id="seating_capacity" name="seating_capacity" min="2" max="12" value="{{ value('seating_capacity') }}">
+            </div>
+            <div class="field-group">
+                <label for="doors">Doors</label>
+                <input type="number" id="doors" name="doors" min="2" max="6" value="{{ value('doors') }}">
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Description</h2>
+        <div class="field-group">
+            <textarea id="description" name="description" rows="6"
+                placeholder="Describe the vehicle, its history and condition.">{{ value('description') }}</textarea>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Features</h2>
+        <div class="feature-picker">
+            {% for feature in feature_options %}
+            <label class="checkbox-label">
+                <input type="checkbox" name="features" value="{{ feature }}"
+                    {% if vehicle and feature in vehicle.features %}checked{% endif %}>
+                {{ feature }}
+            </label>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Photos</h2>
+        {% if vehicle and vehicle.images %}
+        <div class="image-manager">
+            {% for image in vehicle.images %}
+            <div class="image-manager-item">
+                <img src="{{ image_url(image.filename) }}" alt="">
+                {% if image.is_primary %}<span class="badge">Primary</span>{% endif %}
+                <div class="row-actions">
+                    {% if not image.is_primary %}
+                    <form method="post" action="{{ url_for('admin_vehicles.set_primary', vehicle_id=vehicle.id, image_id=image.id) }}">
+                        {{ csrf_field() }}
+                        <button type="submit" class="btn btn-sm btn-secondary">Set primary</button>
+                    </form>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('admin_vehicles.delete_image', vehicle_id=vehicle.id, image_id=image.id) }}"
+                        onsubmit="return confirm('Remove this image?');">
+                        {{ csrf_field() }}
+                        <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-grid">
+            <div class="field-group">
+                <label for="images">Upload Images</label>
+                <input type="file" id="images" name="images" accept="image/*" multiple>
+                <p class="field-hint">JPEG, PNG, WebP, GIF &mdash; max {{ (8 * 1024 * 1024) | filesizeformat }} each. First image becomes primary.</p>
+            </div>
+            <div class="field-group">
+                <label for="image_url">Add Image from URL</label>
+                <input type="url" id="image_url" name="image_url" placeholder="https://example.com/car.jpg">
+                <p class="field-hint">One URL per field &mdash; save, then add more below.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Save Changes' if vehicle else 'Create Vehicle' }}</button>
+        <a class="btn btn-ghost" href="{{ url_for('admin_vehicles.index') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

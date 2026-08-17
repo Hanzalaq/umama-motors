@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container error-page">
+    <p class="error-code">413</p>
+    <h1>File too large</h1>
+    <p>The file you tried to upload exceeds the maximum allowed size.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.index') }}">Back to Home</a>
+</div>
+{% endblock %}

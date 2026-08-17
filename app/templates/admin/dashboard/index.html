@@ -1,0 +1,119 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard | Umama Motors Admin{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stat-grid">
+    <div class="stat-card">
+        <p class="stat-value">{{ counts.total_vehicles }}</p>
+        <p class="stat-label">Total Vehicles</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">{{ counts.available }}</p>
+        <p class="stat-label">Available</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">{{ counts.reserved }}</p>
+        <p class="stat-label">Reserved</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">{{ counts.sold }}</p>
+        <p class="stat-label">Sold</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">{{ counts.total_leads }}</p>
+        <p class="stat-label">Total Leads</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">{{ counts.new_leads }}</p>
+        <p class="stat-label">New Leads</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">{{ counts.converted }}</p>
+        <p class="stat-label">Converted</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">{{ counts.open_enquiries }}</p>
+        <p class="stat-label">Open Inquiries</p>
+    </div>
+</div>
+
+<div class="admin-grid-2">
+    <section class="panel">
+        <h2 class="panel-title">Lead Pipeline</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th class="text-right">Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for status in lead_statuses %}
+                <tr>
+                    <td><span class="badge badge--{{ status | lower | replace(' ', '-') }}">{{ status }}</span></td>
+                    <td class="text-right">{{ status_counts.get(status, 0) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Recent Leads</h2>
+        {% if recent_leads %}
+        <ul class="recent-list">
+            {% for lead in recent_leads %}
+            <li>
+                <a href="{{ url_for('admin_leads.detail', lead_id=lead.id) }}">
+                    <strong>{{ lead.name }}</strong>
+                    <span class="muted">{{ lead.status }} &middot; {{ lead.created_at | timeago }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">No leads yet.</p>
+        {% endif %}
+    </section>
+</div>
+
+<div class="admin-grid-2">
+    <section class="panel">
+        <h2 class="panel-title">Recent Inquiries</h2>
+        {% if recent_enquiries %}
+        <ul class="recent-list">
+            {% for enquiry in recent_enquiries %}
+            <li>
+                <a href="{{ url_for('admin_inquiries.detail', enquiry_id=enquiry.id) }}">
+                    <strong>{{ enquiry.name }}</strong>
+                    <span class="muted">{{ enquiry.status }} &middot; {{ enquiry.created_at | timeago }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">No inquiries yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Recently Added Vehicles</h2>
+        {% if recent_vehicles %}
+        <ul class="recent-list">
+            {% for vehicle in recent_vehicles %}
+            <li>
+                <a href="{{ url_for('admin_vehicles.edit', vehicle_id=vehicle.id) }}">
+                    <strong>{{ vehicle.display_title }}</strong>
+                    <span class="muted">{{ vehicle.status }} &middot; {{ vehicle.created_at | timeago }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">No vehicles yet. <a href="{{ url_for('admin_vehicles.new') }}">Add your first vehicle</a>.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
